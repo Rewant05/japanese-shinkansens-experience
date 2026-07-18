@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ===== Base Styles ===== */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  @apply bg-navy-900 text-white antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== Scroll Reveal ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ===== Speed Lines ===== */
+.speed-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.5), transparent);
+  animation: speedLine 1.5s linear infinite;
+}
+
+.speed-line:nth-child(2) { animation-delay: 0.3s; height: 2px; }
+.speed-line:nth-child(3) { animation-delay: 0.6s; }
+.speed-line:nth-child(4) { animation-delay: 0.9s; height: 2px; }
+.speed-line:nth-child(5) { animation-delay: 1.2s; }
+.speed-line:nth-child(6) { animation-delay: 0.15s; height: 1.5px; }
+.speed-line:nth-child(7) { animation-delay: 0.75s; }
+.speed-line:nth-child(8) { animation-delay: 1.05s; height: 2px; }
+
+/* ===== Tunnel Section ===== */
+.tunnel-bg {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 40px,
+    rgba(59, 130, 246, 0.03) 40px,
+    rgba(59, 130, 246, 0.03) 42px
+  );
+  animation: tunnelMove 4s linear infinite;
+  background-size: 200% 100%;
+}
+
+/* ===== Train SVG ===== */
+.train-body {
+  filter: drop-shadow(0 4px 20px rgba(59, 130, 246, 0.3));
+}
+
+/* ===== Glass Card ===== */
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  @apply bg-white/10 border-white/20;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(59, 130, 246, 0.15);
+}
+
+/* ===== Route Line ===== */
+.route-line {
+  background: linear-gradient(180deg, #3b82f6, #60a5fa, #3b82f6);
+  background-size: 100% 200%;
+  animation: routeLineFlow 3s linear infinite;
+}
+
+@keyframes routeLineFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 200%; }
+}
+
+/* ===== Station Dot ===== */
+.station-dot {
+  @apply w-4 h-4 rounded-full bg-electric-500 border-2 border-white;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+}
+
+.station-dot::after {
+  content: '';
+  @apply absolute w-8 h-8 rounded-full;
+  top: -8px;
+  left: -8px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  animation: stationPing 2s ease-in-out infinite;
+}
+
+/* ===== Ticket Card ===== */
+.ticket-card {
+  @apply relative overflow-hidden rounded-2xl;
+  background: linear-gradient(135deg, rgba(15, 22, 41, 0.9), rgba(20, 29, 56, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ticket-card:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 80px rgba(59, 130, 246, 0.2);
+}
+
+.ticket-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.ticket-card:hover::before {
+  left: 100%;
+}
+
+/* ===== Section Divider ===== */
+.section-divider {
+  @apply w-full h-px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-navy-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-navy-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-electric-500;
+}
+
+/* ===== Mobile Performance ===== */
+@media (max-width: 768px) {
+  .speed-line {
+    animation-duration: 3s;
+  }
+  .speed-line:nth-child(n+5) {
+    display: none;
+  }
+  .tunnel-bg {
+    animation: none;
+  }
+}
+
+/* ===== Focus styles ===== */
+a:focus-visible,
+button:focus-visible {
+  @apply outline-2 outline-offset-2 outline-electric-500;
+}
